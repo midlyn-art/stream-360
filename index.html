@@ -3,277 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STREAM 360</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #101010;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      background: #181818;
-      padding: 20px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 26px;
-      font-weight: bold;
-    }
-
-    .logo span {
-      color: #ed2535;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #ed2535;
-    }
-
-    .hero {
-      padding: 85px 8%;
-      text-align: center;
-      background: linear-gradient(135deg, #30080d, #101010);
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 55px);
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: #ed2535;
-    }
-
-    .hero p {
-      color: #ccc;
-      font-size: 17px;
-      line-height: 1.6;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #ed2535;
-      color: white;
-      padding: 14px 25px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .section {
-      padding: 45px 6%;
-    }
-
-    .section h2 {
-      margin-bottom: 25px;
-      border-left: 4px solid #ed2535;
-      padding-left: 12px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 16px;
-    }
-
-    .category {
-      background: #202020;
-      padding: 28px 12px;
-      border-radius: 10px;
-      text-align: center;
-      border: 1px solid #333;
-      transition: 0.3s;
-    }
-
-    .category:hover {
-      background: #351015;
-      border-color: #ed2535;
-      transform: translateY(-4px);
-    }
-
-    .emoji {
-      font-size: 34px;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .category h3 {
-      font-size: 15px;
-    }
-
-    .info {
-      background: #191919;
-      padding: 40px 6%;
-      text-align: center;
-      color: #ccc;
-      line-height: 1.8;
-    }
-
-    footer {
-      background: #080808;
-      text-align: center;
-      padding: 25px;
-      color: #888;
-      font-size: 13px;
-    }
-
-    @media(max-width: 600px) {
-      header {
-        flex-direction: column;
-      }
-
-      nav {
-        justify-content: center;
-      }
-
-      .hero {
-        padding: 65px 5%;
-      }
-    }
-  </style>
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="STREAM 360 — votre univers de divertissement.">
+  <title>STREAM 360 — Accueil</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-  <header>
-    <div class="logo">STREAM <span>360</span></div>
-
-    <nav>
-      <a href="#accueil">Accueil</a>
-      <a href="#categories">Explorer</a>
-      <a href="#abonnement">Abonnements</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="STREAM 360 accueil"><span class="brand-mark">S</span><span>STREAM <b>360</b></span></a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <button class="nav-link active" data-category="Tous">Accueil</button>
+      <button class="nav-link" data-category="Films">Films</button>
+      <button class="nav-link" data-category="Séries">Séries</button>
+      <button class="nav-link" data-category="Animés">Animés</button>
+      <button class="nav-link" data-category="Documentaires">Documentaires</button>
     </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Rechercher">⌕</button>
+      <button class="login-btn" id="loginOpen">Connexion</button>
+      <button class="menu-btn" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+    </div>
   </header>
 
-  <section class="hero" id="accueil">
-    <h1>Bienvenue sur <span>STREAM 360</span></h1>
+  <div class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Rechercher un titre, une catégorie…" autocomplete="off">
+  </div>
 
-    <p>
-      Films, séries, animés, sports, musique
-      et divertissements réunis au même endroit.
-    </p>
-
-    <a href="#categories" class="btn">
-      Découvrir nos univers
-    </a>
-  </section>
-
-  <section class="section" id="categories">
-    <h2>Explorer nos univers</h2>
-
-    <div class="categories">
-
-      <div class="category">
-        <span class="emoji">🎬</span>
-        <h3>Films</h3>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> LE DIVERTISSEMENT, SANS LIMITES</p>
+        <h1>Tout votre univers.<br><em>En un seul endroit.</em></h1>
+        <p class="hero-copy">Films, séries, animés, documentaires et bien plus encore. Découvrez votre prochain coup de cœur sur STREAM 360.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="exploreBtn">Explorer le catalogue <span>→</span></button>
+          <button class="outline-btn" id="plansBtn">Voir les abonnements</button>
+        </div>
+        <div class="hero-note"><span class="tiny-check">✓</span> Une expérience pensée pour tous vos écrans</div>
       </div>
-
-      <div class="category">
-        <span class="emoji">📺</span>
-        <h3>Séries</h3>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="poster-stack">
+          <div class="poster poster-back"><span>360</span></div>
+          <div class="poster poster-front"><div class="poster-glow"></div><strong>YOUR<br>STORY<br><i>STARTS</i><br>HERE.</strong><small>STREAM 360 ORIGINAL</small></div>
+        </div>
+        <div class="floating-tag">● 100% DIVERTISSEMENT</div>
       </div>
+    </section>
 
-      <div class="category">
-        <span class="emoji">🍥</span>
-        <h3>Animés</h3>
+    <section class="quick-cats" aria-label="Catégories">
+      <button class="cat-chip selected" data-category="Tous">✦ <span>Tout voir</span></button>
+      <button class="cat-chip" data-category="Films">▣ <span>Films</span></button>
+      <button class="cat-chip" data-category="Séries">▤ <span>Séries</span></button>
+      <button class="cat-chip" data-category="Animés">✧ <span>Animés</span></button>
+      <button class="cat-chip" data-category="Documentaires">◉ <span>Documentaires</span></button>
+      <button class="cat-chip" data-category="Sports">⚽ <span>Sports</span></button>
+      <button class="cat-chip" data-category="Gaming">⌘ <span>Gaming</span></button>
+      <button class="cat-chip" data-category="Musique">♫ <span>Musique</span></button>
+      <button class="cat-chip" data-category="Éducation">▱ <span>Éducation</span></button>
+      <button class="cat-chip" data-category="STREAM 360 KIDS">★ <span>Kids</span></button>
+      <button class="cat-chip" data-category="STREAM 360 LIVE">◉ <span>Live</span></button>
+    </section>
+
+    <section class="catalog-section" id="catalogue">
+      <div class="section-heading">
+        <div><p class="eyebrow">À DÉCOUVRIR</p><h2>Explorez le catalogue</h2></div>
+        <span class="result-count" id="resultCount">6 contenus de démonstration</span>
       </div>
-
-      <div class="category">
-        <span class="emoji">🎥</span>
-        <h3>Documentaires</h3>
+      <div class="filters">
+        <button class="filter-btn active" data-category="Tous">Tout</button>
+        <button class="filter-btn" data-category="Films">Films</button>
+        <button class="filter-btn" data-category="Séries">Séries</button>
+        <button class="filter-btn" data-category="Animés">Animés</button>
+        <button class="filter-btn" data-category="Documentaires">Documentaires</button>
       </div>
+      <div class="content-grid" id="contentGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>Aucun résultat. Essayez un autre mot-clé ou une autre catégorie.</div>
+    </section>
 
-      <div class="category">
-        <span class="emoji">⚽</span>
-        <h3>Sports</h3>
-      </div>
+    <section class="membership" id="abonnements">
+      <div><p class="eyebrow">STREAM 360 PREMIUM</p><h2>Votre prochaine histoire<br><em>commence ici.</em></h2><p>Un espace unique pour retrouver vos contenus préférés, sur mobile comme sur ordinateur.</p></div>
+      <div class="membership-card"><span class="premium-label">Bientôt disponible</span><h3>Abonnement Premium</h3><p>Accès aux contenus autorisés, selon votre formule.</p><button class="primary-btn" id="notifyBtn">Être informé <span>→</span></button><small>Les tarifs et moyens de paiement seront annoncés après validation des partenaires.</small></div>
+    </section>
 
-      <div class="category">
-        <span class="emoji">🎮</span>
-        <h3>Gaming</h3>
-      </div>
+    <section class="feature-row">
+      <div><span class="feature-icon">▣</span><h3>Sur tous vos écrans</h3><p>Une interface adaptée aux téléphones, tablettes et ordinateurs.</p></div>
+      <div><span class="feature-icon">⌕</span><h3>Trouvez facilement</h3><p>Recherchez vos contenus et explorez les différentes catégories.</p></div>
+      <div><span class="feature-icon">♡</span><h3>Vos favoris</h3><p>Gardez vos découvertes à portée de main sur cet appareil.</p></div>
+    </section>
+  </main>
 
-      <div class="category">
-        <span class="emoji">🎵</span>
-        <h3>Musique</h3>
-      </div>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>STREAM <b>360</b></span></a><p>© 2026 STREAM 360. Tous droits réservés.</p><span>Une plateforme en construction.</span></footer>
 
-      <div class="category">
-        <span class="emoji">📚</span>
-        <h3>Éducation</h3>
-      </div>
-
-      <div class="category">
-        <span class="emoji">🧒</span>
-        <h3>STREAM 360 KIDS</h3>
-      </div>
-
-      <div class="category">
-        <span class="emoji">🔴</span>
-        <h3>STREAM 360 LIVE</h3>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="info" id="abonnement">
-    <h2>Rejoignez STREAM 360</h2>
-
-    <p>
-      Découvrez notre univers de divertissement.
-      Les comptes et les abonnements seront disponibles
-      après leur mise en place.
-    </p>
-
-    <br>
-
-    <a href="mailto:contact@stream360.example" class="btn">
-      Nous contacter
-    </a>
-  </section>
-
-  <footer>
-    <p>© 2026 STREAM 360. Tous droits réservés.</p>
-    <p>Votre divertissement, sans limites.</p>
-  </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  const SUPABASE_URL = "https://yjakcarfhlmaluyvqcvj.supabase.co/rest/v1/";
-  const SUPABASE_PUBLIC_KEY = "sb_publishable_TM5T6x-vC97cp11vhhjFIA_cceabBD3";
-
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLIC_KEY
-  );
-
-  console.log("STREAM 360 est connecté à Supabase !");
-  console.log("Client Supabase :", supabaseClient);
-</script>
+  <dialog id="loginDialog" class="dialog">
+    <form method="dialog" class="dialog-card"><button class="dialog-close" aria-label="Fermer">×</button><p class="eyebrow">BIENVENUE</p><h2>Connexion</h2><p class="muted">Le système de comptes sera activé après la configuration sécurisée de Supabase.</p><label>Adresse e-mail<input type="email" placeholder="vous@exemple.com" disabled></label><label>Mot de passe<input type="password" placeholder="••••••••" disabled></label><button class="primary-btn full" disabled>Connexion bientôt disponible</button></form>
+  </dialog>
+  <dialog id="infoDialog" class="dialog">
+    <form method="dialog" class="dialog-card"><button class="dialog-close" aria-label="Fermer">×</button><p class="eyebrow">STREAM 360</p><h2 id="infoTitle">Information</h2><p class="muted" id="infoText"></p><button class="primary-btn full">Compris</button></form>
+  </dialog>
+  <script src="app.js"></script>
 </body>
 </html>
